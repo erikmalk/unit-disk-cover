@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit disk playground</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="play.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Unit disk playground</h1>
+    <p>Can you cover every point with unit disks? The disks may touch, but their interiors must not overlap.</p>
+    <div class="toolbar">
+      <div class="group" id="sets" role="group" aria-label="Construction size">
+        <button aria-pressed="true">38</button><button>39</button><button>40</button><button>41</button><button>42</button>
+      </div>
+      <button id="rim">41-point rim example</button>
+    </div>
+    <p id="message" role="status">Loading construction…</p>
+    <div class="workspace" id="workspace" hidden>
+      <section class="plot" aria-label="Disk arrangement">
+        <div class="results" role="status">
+          <strong id="result"></strong>
+          <span id="count"></span><span id="overlaps"></span>
+        </div>
+        <svg id="board" role="img" aria-label="Interactive arrangement. Use the position controls to edit points and disks by keyboard."></svg>
+        <div class="caption">
+          <div class="legend"><span>Covered</span><span>Missed</span><span>Omitted</span></div>
+          <button id="zoom" aria-pressed="false">Zoom to points</button>
+        </div>
+      </section>
+      <aside>
+        <section>
+          <h2>Delete one point</h2>
+          <p>Choose a point to see a saved cover of all the others. Then put it back.</p>
+          <div class="row">
+            <button id="prev" aria-label="Previous omission">←</button>
+            <select id="omission" aria-label="Omit point"></select>
+            <button id="next" aria-label="Next omission">→</button>
+          </div>
+          <button id="restore">Put point back</button>
+        </section>
+        <section>
+          <h2>Coverage rule</h2>
+          <div class="group" role="group" aria-label="Coverage rule">
+            <button id="open" aria-pressed="true">Open &lt; 1</button>
+            <button id="closed" aria-pressed="false">Closed ≤ 1</button>
+          </div>
+          <p id="rule"></p>
+        </section>
+        <section>
+          <h2>Move a point or disk</h2>
+          <p>Drag a dot or a disk’s shaded area, or edit coordinates in units of the radius.</p>
+          <select id="object" aria-label="Object to move"></select>
+          <div class="row">
+            <label>x <input id="x" type="number" step="0.00001" min="-10" max="10" required></label>
+            <label>y <input id="y" type="number" step="0.00001" min="-10" max="10" required></label>
+          </div>
+          <div class="row"><button id="add">Add disk</button><button id="remove">Remove disk</button></div>
+          <button id="reset">Reset arrangement</button>
+        </section>
+      </aside>
+    </div>
+    <footer>Each arrangement is checked as you edit. A failed attempt does not rule out other covers. Point numbers follow file order, starting at 1.</footer>
+  </main>
+</body>
+</html>

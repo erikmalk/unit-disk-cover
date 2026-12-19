@@ -1,0 +1,50 @@
+{
+  "sha256": "5c20593699e88b1cccecb8202fe7bf8d823dee0bed915aa46b55abe733638444",
+  "python_open": "38 points; 106861 tile nodes; 1463 possible groups\nEXCLUDED: 21321 partition nodes; 276 full partitions reached; 17520 box nodes; 0 unresolved\n",
+  "arrangement": {
+    "status": "excluded",
+    "partitions": 32019,
+    "pruned": 0,
+    "nodes": 45617,
+    "unresolved": 0,
+    "stopped": false,
+    "centers": []
+  },
+  "tile": {
+    "status": "excluded",
+    "unit": 6400000,
+    "nodes": 111091,
+    "peak": 5,
+    "tiles": 244645,
+    "partitions": 888,
+    "groups": 1439,
+    "unresolved": 0,
+    "stopped": false,
+    "centers": []
+  },
+  "python_robust": "38 points; 108701 tile nodes; 1473 possible groups\nEXCLUDED: 21555 partition nodes; 289 full partitions reached; 264839 box nodes; 0 unresolved\n",
+  "closed": {
+    "status": "excluded",
+    "unit": 6400000,
+    "nodes": 111091,
+    "peak": 5,
+    "tiles": 244645,
+    "partitions": 888,
+    "groups": 1439,
+    "unresolved": 0,
+    "stopped": false,
+    "centers": []
+  },
+  "robust": {
+    "status": "excluded",
+    "unit": 6400000,
+    "nodes": 1527881,
+    "peak": 5,
+    "tiles": 251165,
+    "partitions": 900,
+    "groups": 1437,
+    "unresolved": 0,
+    "stopped": false,
+    "centers": []
+  }
+}

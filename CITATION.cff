@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please cite this software and include the exact Git revision used."
+title: "Covering points with disjoint unit disks"
+type: software
+authors:
+  - family-names: Malkemus
+    given-names: Erik
+repository-code: "https://github.com/erikmalk/unit-disk-cover"

@@ -1,0 +1,25 @@
+{
+  "sha256": "25240aacdbbf97d637182a94d2f33f6c909eb52f88e914c2f0cd20c0aec01c91",
+  "python_open": "42 points; 45525 tile nodes; 1809 possible groups\nEXCLUDED: 24152 partial/full partition nodes; 198 full partitions reached; 5366 box nodes; 0 unresolved\n",
+  "arrangement": {
+    "status": "excluded",
+    "partitions": 99143,
+    "pruned": 0,
+    "nodes": 107869,
+    "unresolved": 0,
+    "stopped": false,
+    "centers": []
+  },
+  "tile": {
+    "status": "excluded",
+    "unit": 6400000,
+    "nodes": 55765,
+    "peak": 5,
+    "tiles": 264965,
+    "partitions": 670,
+    "groups": 1741,
+    "unresolved": 0,
+    "stopped": false,
+    "centers": []
+  }
+}
