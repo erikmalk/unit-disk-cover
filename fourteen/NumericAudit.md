@@ -9,7 +9,7 @@ This is a computer-assisted numerical argument, **not a Lean proof**. It uses th
 
 ## Reproduction and results
 
-From `universal/numericAudit`, using Apple clang 21 arm64, 32-bit `int`, signed 64- and 128-bit integers, assertions enabled. Single-threaded, largest table 1 GiB; no tables or external inputs required for the integer checker. The sanitizers used here are additional diagnostics. `constants.py` uses Python's exact fractions and integer square roots.
+Run from `fourteen/numericAudit/`. The original audit used Apple clang 21 arm64, 32-bit `int`, signed 64- and 128-bit integers, assertions enabled. Single-threaded, largest table 1 GiB; no tables or external inputs required for the integer checker. The sanitizers used here are additional diagnostics. `constants.py` uses Python's exact fractions and integer square roots.
 
 ```sh
 set -e

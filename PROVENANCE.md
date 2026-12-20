@@ -1,12 +1,12 @@
 # Construction record
 
-These are the selected constructions, not necessarily the earliest successful coordinates at each size. Dates below are Pacific time. Version history here starts with a curated import, not the dates of discovery. No claim of priority is intended.
+These are the selected constructions, not necessarily the earliest successful coordinates at each size. Dates below are Pacific time. Version history begins with a curated import of the research materials. The dates below document the development of the constructions and should not be confused with their dates of public disclosure.
 
 ## Origins and credit
 
 Erik Malkemus initiated and directed this project after a 3Blue1Brown puzzle, proposed exploring forbidden translations of lattice packings and changes of scale, and chose the successive targets. The mathematical starting point was [Bundo and Nakai, arXiv:2612.13642](https://arxiv.org/abs/2612.13642), especially the 43-point construction in §3.1 and the lattice discussion in §4.1. Their work and the earlier literature it cites provide the context for the problem. Our initial grid has five rows of 8, 9, 9, 9 and 8 points, at spacing 1/4. We use the partition and center-subdivision approach with conservative bounds on group membership.
 
-OpenAI coding assistants and subagents working in ContextGrip developed and ran the searches, found the coordinates, wrote the verification programs, tests and documentation, and prepared this software package. The checks share authorship and mathematical ideas. Agreement among them is not external verification or formal proof.
+OpenAI coding assistants and subagents working in ContextGrip developed and ran the searches, found the coordinates, wrote our verification programs, tests and documentation, and prepared this software package. Our in-house checks share authorship and mathematical ideas. Agreement among them is not external verification or formal proof.
 
 ## Selected experiments
 
@@ -23,7 +23,37 @@ The ordered point files retain the original integer coordinates byte for byte. E
 
 The software has been consolidated for reuse. A shared Python kernel retains the arithmetic scales of the original runs. The binary tile checker selects open or closed comparisons directly. The numerical trainer uses compile-time sizes and explicit parameters instead of editing C++ source for individual experiments. Checks on the imported software reproduced all five point files, the 38-point population through trial 1020, all Python and native reference counts, and all 200 one-point deletion covers on arm64 macOS, Python 3.9.6 and Apple Clang 21.0.0. Different floating-point environments may diverge. The exact claim concerns the saved inputs.
 
-For an independent check, start with `constructions/38/points.txt` and the mathematical question, rather than the saved group counts or our implementation. A separate solver that makes different choices about enumeration and geometric bounds would be particularly useful.
+## Cross-check with the published verifier
+
+On 20 December 2026 we ran the unmodified `disjoint-upper` program from [Bundo and Nakai’s published supplement](https://doi.org/10.5281/zenodo.24749021) on all five coordinate files, without supplying any group assignments. This is a separate implementation of a related method. We performed the runs ourselves, not Bundo and Nakai. Neither the constructions nor the 14-point argument have been independently reviewed by other researchers.
+
+| Points | Partitions evaluated | Original report |
+| ---: | ---: | :--- |
+| 38 | 32,019 | [`non_coverable`](constructions/38/bundo-nakai.report.toml) |
+| 39 | 44,493 | [`non_coverable`](constructions/39/bundo-nakai.report.toml) |
+| 40 | 87,130 | [`non_coverable`](constructions/40/bundo-nakai.report.toml) |
+| 41 | 89,209 | [`non_coverable`](constructions/41/bundo-nakai.report.toml) |
+| 42 | 99,143 | [`non_coverable`](constructions/42/bundo-nakai.report.toml) |
+
+These runs test **fixed points and open disks only**, including the original 41-point set, not its widened variant. They do not test rim coverage, point motion or the 14-point argument. As controls, we reproduced the supplement’s three 43-point reports byte for byte, including the coverable example at spacing 0.2531.
+
+To reproduce the reports, build `disjoint-upper` following the supplement’s instructions. From this repository’s root, set `BN` to that directory and run:
+
+```sh
+(
+  set -e
+  out=$(mktemp -d)
+  for n in 38 39 40 41 42; do
+    awk 'NR == 1 {print "scale = 100000"; next} {printf "\n[[points]]\nx = %s\ny = %s\n", $1, $2}' \
+      "constructions/$n/points.txt" > "$out/$n.toml"
+    "$BN/build/release/disjoint_unit_disk_cover" --points-path "$out/$n.toml" \
+      --center-discharge --report-path "$out/$n.report.toml" || test "$?" -eq 1
+    cmp "constructions/$n/bundo-nakai.report.toml" "$out/$n.report.toml"
+  done
+)
+```
+
+Exit code 1 can also mean `inconclusive`; check the report, not just the exit code. For an independent check, start with the coordinates and the mathematical question rather than our saved counts or implementation.
 
 ## Fourteen-point lower bound
 

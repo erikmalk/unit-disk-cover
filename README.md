@@ -4,6 +4,8 @@ Can any number of pairwise disjoint open unit disks cover these [38 points](cons
 
 **Status: computational result awaiting independent review.** If confirmed, the smallest non-coverable set has at most 38 points. Equivalently, if σ is the largest number of points for which coverage is always possible, then σ ≤ 37. We do not establish the minimum.
 
+Our programs and [Bundo and Nakai’s published verifier](https://doi.org/10.5281/zenodo.24749021) agree on all five configurations (38 through 42 points): none can be covered by pairwise disjoint open unit disks. We ran their unmodified software ourselves. This was not a review by Bundo and Nakai or other researchers. Only our own checks address rims and point motion. [Reports and reproduction instructions](PROVENANCE.md#cross-check-with-the-published-verifier).
+
 ## Check the main result
 
 Download just [verify38.py](verification/verify38.py) and run it with Python 3.9 or later. No packages, build, network access or saved solver output are needed. From a checkout:
@@ -64,6 +66,6 @@ Copyright © 2026 Erik Malkemus. Unless otherwise noted:
 - **Software** is under the [MIT License](LICENSE). This includes the search and verification code, the Lean proofs in `fourteen/`, tests, scripts and playground code.
 - **Documentation, illustrations and research data** are under [Creative Commons Attribution 4.0 International](LICENSE-CC-BY-4.0.txt) (CC BY 4.0) to the extent copyright or similar rights apply. This includes the coordinate lists, witnesses and verification results. No rights are claimed over mathematical facts.
 
-Suggested credit for research materials: Erik Malkemus, [*Covering points with disjoint unit disks*](https://github.com/erikmalk/unit-disk-cover), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Indicate any changes you made.
+Suggested credit for research materials: Erik Malkemus, [*Covering Points with Disjoint Open Unit Disks: A Non-Coverable 38-Point Configuration and a Candidate 14-Point Lower Bound*](https://github.com/erikmalk/unit-disk-cover), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Identify the version used and indicate any changes you made.
 
 These licenses do not cover manuscripts or videos. Third-party materials retain their own terms.

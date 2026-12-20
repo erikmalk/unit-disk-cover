@@ -2,7 +2,7 @@
 
 **Verdict.** I found no fatal geometric or analytic gap for the two stated caps. There are several qualifications below, in particular about ties, endpoints and the range of the cap formula. I did **not** certify the numerical pair bounds, the floating-point programs, or the Fourier tail. No unconditional 14- or 37-point result follows from this audit.
 
-[Universal/GeometryAudit.lean](Universal/GeometryAudit.lean), namespace `DiskCover.Loss.Geometry`, is a standalone checked extension importing `Universal.Combined`. To check from `universal/`:
+[Universal/GeometryAudit.lean](Universal/GeometryAudit.lean), namespace `DiskCover.Loss.Geometry`, is a standalone checked extension importing `Universal.Combined`. After [building the Lean project](README.md#check-the-lean-part), run from `fourteen/`:
 
 ```sh
 LEAN_NUM_THREADS=1 lake env lean Universal/GeometryAudit.lean
