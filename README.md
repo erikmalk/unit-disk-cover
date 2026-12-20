@@ -1,5 +1,7 @@
 # Covering points with disjoint unit disks
 
+[![DOI: 10.5281/zenodo.25463194](https://zenodo.org/badge/DOI/10.5281/zenodo.25463194.svg)](https://doi.org/10.5281/zenodo.25463194)
+
 Can any number of pairwise disjoint open unit disks cover these [38 points](constructions/38/points.txt)? Our integer verifier excludes every placement, including those with arbitrary real centers. It also excludes coverage when rims count and each point may move independently by up to 0.0002.
 
 **Status: computational result awaiting independent review.** If confirmed, the smallest non-coverable set has at most 38 points. Equivalently, if σ is the largest number of points for which coverage is always possible, then σ ≤ 37. We do not establish the minimum.
