@@ -59,7 +59,11 @@ Open the [local playground](http://127.0.0.1:8000/playground/) after starting th
 
 [fourteen/](fourteen/README.md) contains a candidate computer-assisted proof that every set of at most 14 points can be covered. Lean checks the argument conditional on two numerical estimates, and an integer program checks those estimates. It is also awaiting independent review, and is separate from the constructions above.
 
-To cite or report a discrepancy, identify the exact Git revision and construction, test mode, command, Python/compiler versions and output. For a proposed cover please include the center coordinates and their scale.
+## Contact and independent review
+
+Contact Erik Malkemus at [erik@contextgrip.ai](mailto:erik@contextgrip.ai). Independent verification, corrections and inquiries about collaboration are welcome.
+
+To report a discrepancy, identify the exact Git revision and construction, test mode, command, Python/compiler versions and output. For a proposed cover please include the center coordinates and their scale.
 
 ## Licenses
 

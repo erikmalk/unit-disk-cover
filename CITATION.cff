@@ -9,6 +9,7 @@ type: software
 authors:
   - family-names: Malkemus
     given-names: Erik
+    email: erik@contextgrip.ai
 version: "1.0.0"
 date-released: "2026-12-20"
 license: MIT
