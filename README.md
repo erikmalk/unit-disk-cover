@@ -51,4 +51,19 @@ Open the [local playground](http://127.0.0.1:8000/playground/) after starting th
 - [Search recipes](search/README.md): replay each selected experiment, including the full 38-point population. Requires a C++17 compiler with `__int128`, as do the native audits. Floating-point search is not part of the proof.
 - [Provenance](PROVENANCE.md): where the constructions came from, which results were reproduced, attribution and AI use.
 
+## The other direction: fourteen points
+
+[fourteen/](fourteen/README.md) contains a candidate computer-assisted proof that every set of at most 14 points can be covered. Lean checks the argument conditional on two numerical estimates, and an integer program checks those estimates. It is also awaiting independent review, and is separate from the constructions above.
+
 To cite or report a discrepancy, identify the exact Git revision and construction, test mode, command, Python/compiler versions and output. For a proposed cover please include the center coordinates and their scale.
+
+## Licenses
+
+Copyright © 2026 Erik Malkemus. Unless otherwise noted:
+
+- **Software** is under the [MIT License](LICENSE). This includes the search and verification code, the Lean proofs in `fourteen/`, tests, scripts and playground code.
+- **Documentation, illustrations and research data** are under [Creative Commons Attribution 4.0 International](LICENSE-CC-BY-4.0.txt) (CC BY 4.0) to the extent copyright or similar rights apply. This includes the coordinate lists, witnesses and verification results. No rights are claimed over mathematical facts.
+
+Suggested credit for research materials: Erik Malkemus, [*Covering points with disjoint unit disks*](https://github.com/erikmalk/unit-disk-cover), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Indicate any changes you made.
+
+These licenses do not cover manuscripts or videos. Third-party materials retain their own terms.

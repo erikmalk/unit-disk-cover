@@ -1,0 +1,5 @@
+/work/
+/check
+/check-*
+*.o
+*.dSYM/
