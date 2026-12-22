@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="410" viewBox="0 0 1100 410">
+<title>Sites forced into the disk covering point 0</title>
+<desc>40-B forces an acute triangle into one disk. In 39-D a pair already exceeds the diameter.</desc>
+<rect width="1100" height="410" fill="#fcfbf7"/>
+<g font-family="system-ui,sans-serif" fill="#203f5c" text-anchor="middle">
+<path d="M550 24V386" stroke="#c9d1ce"/>
+<g transform="translate(275 202)"><text y="-155" font-size="26" font-weight="600">40-B</text>
+<polygon points="202.885,-2.066 -204.855,-53.498 -207.691,15.942" fill="#f7d9c3" stroke="#ab471a" stroke-width="2"/>
+<circle cx="-10.607" cy="19.473" r="8" fill="#00766e"/>
+<text x="-10.607" y="46.473" font-size="18" font-weight="700" fill="#00766e">0</text>
+<circle cx="-8.100" cy="-49.244" r="5" fill="#8898a4"/>
+<circle cx="-46.523" cy="-46.851" r="5" fill="#8898a4"/>
+<circle cx="37.267" cy="-65.568" r="5" fill="#8898a4"/>
+<circle cx="-63.584" cy="14.550" r="5" fill="#8898a4"/>
+<circle cx="75.013" cy="-10.928" r="5" fill="#8898a4"/>
+<circle cx="-51.051" cy="65.957" r="5" fill="#8898a4"/>
+<circle cx="50.089" cy="59.079" r="5" fill="#8898a4"/>
+<circle cx="0.266" cy="-109.695" r="5" fill="#8898a4"/>
+<circle cx="-16.816" cy="110.725" r="5" fill="#8898a4"/>
+<circle cx="17.912" cy="82.142" r="5" fill="#8898a4"/>
+<circle cx="-96.052" cy="-32.027" r="5" fill="#8898a4"/>
+<circle cx="98.641" cy="-58.951" r="5" fill="#8898a4"/>
+<circle cx="-100.891" cy="57.460" r="5" fill="#8898a4"/>
+<circle cx="93.973" cy="35.327" r="5" fill="#8898a4"/>
+<circle cx="-64.915" cy="-92.640" r="5" fill="#8898a4"/>
+<circle cx="73.336" cy="-104.215" r="5" fill="#8898a4"/>
+<circle cx="-107.728" cy="111.166" r="5" fill="#8898a4"/>
+<circle cx="87.272" cy="98.192" r="5" fill="#8898a4"/>
+<circle cx="-131.986" cy="13.361" r="5" fill="#8898a4"/>
+<circle cx="139.246" cy="-20.064" r="5" fill="#8898a4"/>
+<circle cx="-155.417" cy="54.843" r="5" fill="#8898a4"/>
+<circle cx="135.472" cy="38.784" r="5" fill="#8898a4"/>
+<circle cx="-126.908" cy="-64.565" r="5" fill="#8898a4"/>
+<circle cx="154.096" cy="-71.420" r="5" fill="#8898a4"/>
+<circle cx="-107.886" cy="-115.786" r="5" fill="#8898a4"/>
+<circle cx="128.523" cy="-127.265" r="5" fill="#8898a4"/>
+<circle cx="-159.265" cy="117.191" r="5" fill="#8898a4"/>
+<circle cx="129.667" cy="113.904" r="5" fill="#8898a4"/>
+<circle cx="-170.457" cy="-21.136" r="5" fill="#8898a4"/>
+<circle cx="202.885" cy="-2.066" r="8" fill="#a7441a"/>
+<text x="225.885" y="3.934" font-size="18" font-weight="700" fill="#a7441a">30</text>
+<circle cx="-195.620" cy="73.711" r="5" fill="#8898a4"/>
+<circle cx="182.452" cy="83.685" r="5" fill="#8898a4"/>
+<circle cx="-178.818" cy="-88.500" r="5" fill="#8898a4"/>
+<circle cx="169.750" cy="-111.745" r="5" fill="#8898a4"/>
+<circle cx="-204.855" cy="-53.498" r="8" fill="#a7441a"/>
+<text x="-227.855" y="-47.498" font-size="18" font-weight="700" fill="#a7441a">35</text>
+<circle cx="199.589" cy="-39.010" r="5" fill="#8898a4"/>
+<circle cx="-207.691" cy="15.942" r="8" fill="#a7441a"/>
+<text x="-230.691" y="21.942" font-size="18" font-weight="700" fill="#a7441a">37</text>
+<circle cx="193.265" cy="39.340" r="5" fill="#8898a4"/>
+<circle cx="26.531" cy="2.484" r="5" fill="#8898a4"/>
+<text y="178" font-size="21">Circumradius ≈ 1.00109</text></g>
+<g transform="translate(825 202)"><text y="-155" font-size="26" font-weight="600">39-D</text>
+<polygon points="201.948,-44.199 -192.348,78.645" fill="#f7d9c3" stroke="#ab471a" stroke-width="2"/>
+<circle cx="-14.379" cy="14.439" r="8" fill="#00766e"/>
+<text x="-14.379" y="41.439" font-size="18" font-weight="700" fill="#00766e">0</text>
+<circle cx="206.507" cy="-2.503" r="5" fill="#8898a4"/>
+<circle cx="-201.107" cy="-59.353" r="5" fill="#8898a4"/>
+<circle cx="-204.261" cy="24.576" r="5" fill="#8898a4"/>
+<circle cx="-58.279" cy="15.848" r="5" fill="#8898a4"/>
+<circle cx="86.122" cy="98.954" r="5" fill="#8898a4"/>
+<circle cx="-125.017" cy="4.413" r="5" fill="#8898a4"/>
+<circle cx="-10.500" cy="-54.983" r="5" fill="#8898a4"/>
+<circle cx="38.306" cy="-63.776" r="5" fill="#8898a4"/>
+<circle cx="73.264" cy="-6.192" r="5" fill="#8898a4"/>
+<circle cx="-50.839" cy="73.375" r="5" fill="#8898a4"/>
+<circle cx="49.102" cy="58.650" r="5" fill="#8898a4"/>
+<circle cx="2.171" cy="-110.838" r="5" fill="#8898a4"/>
+<circle cx="-12.980" cy="116.213" r="5" fill="#8898a4"/>
+<circle cx="16.422" cy="82.653" r="5" fill="#8898a4"/>
+<circle cx="-84.034" cy="-32.904" r="5" fill="#8898a4"/>
+<circle cx="99.525" cy="-50.894" r="5" fill="#8898a4"/>
+<circle cx="-97.652" cy="54.415" r="5" fill="#8898a4"/>
+<circle cx="94.126" cy="37.344" r="5" fill="#8898a4"/>
+<circle cx="-56.475" cy="-73.575" r="5" fill="#8898a4"/>
+<circle cx="71.577" cy="-99.170" r="5" fill="#8898a4"/>
+<circle cx="-96.997" cy="111.195" r="5" fill="#8898a4"/>
+<circle cx="144.468" cy="-16.367" r="5" fill="#8898a4"/>
+<circle cx="-150.067" cy="50.923" r="5" fill="#8898a4"/>
+<circle cx="136.782" cy="40.038" r="5" fill="#8898a4"/>
+<circle cx="-119.194" cy="-62.822" r="5" fill="#8898a4"/>
+<circle cx="152.570" cy="-70.677" r="5" fill="#8898a4"/>
+<circle cx="-104.873" cy="-114.445" r="5" fill="#8898a4"/>
+<circle cx="132.122" cy="-121.315" r="5" fill="#8898a4"/>
+<circle cx="-151.620" cy="109.293" r="5" fill="#8898a4"/>
+<circle cx="135.198" cy="108.857" r="5" fill="#8898a4"/>
+<circle cx="-176.587" cy="-16.688" r="5" fill="#8898a4"/>
+<circle cx="-192.348" cy="78.645" r="8" fill="#a7441a"/>
+<text x="-215.348" y="84.645" font-size="18" font-weight="700" fill="#a7441a">32</text>
+<circle cx="181.068" cy="79.668" r="5" fill="#8898a4"/>
+<circle cx="-167.010" cy="-88.164" r="5" fill="#8898a4"/>
+<circle cx="172.356" cy="-110.461" r="5" fill="#8898a4"/>
+<circle cx="201.948" cy="-44.199" r="8" fill="#a7441a"/>
+<text x="224.948" y="-38.199" font-size="18" font-weight="700" fill="#a7441a">36</text>
+<circle cx="199.470" cy="38.030" r="5" fill="#8898a4"/>
+<circle cx="22.712" cy="2.925" r="5" fill="#8898a4"/>
+<text y="178" font-size="21">Endpoint distance ≈ 2.00480</text></g>
+</g></svg>

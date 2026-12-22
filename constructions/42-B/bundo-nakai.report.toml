@@ -1,0 +1,174 @@
+center_discharge = true
+partitions_evaluated = 101127
+status = 'non_coverable'
+
+[input]
+scale = 100000
+
+    [[input.points]]
+    x = 18333
+    y = -2100
+
+    [[input.points]]
+    x = -6216
+    y = 12332
+
+    [[input.points]]
+    x = -6609
+    y = -12347
+
+    [[input.points]]
+    x = 67662
+    y = 12885
+
+    [[input.points]]
+    x = 59529
+    y = 36770
+
+    [[input.points]]
+    x = 46402
+    y = 50529
+
+    [[input.points]]
+    x = 33104
+    y = 67002
+
+    [[input.points]]
+    x = 10334
+    y = 67700
+
+    [[input.points]]
+    x = -14363
+    y = 70384
+
+    [[input.points]]
+    x = -36712
+    y = 60598
+
+    [[input.points]]
+    x = -58938
+    y = 48576
+
+    [[input.points]]
+    x = -68479
+    y = 23389
+
+    [[input.points]]
+    x = -73030
+    y = -1320
+
+    [[input.points]]
+    x = -72551
+    y = -27296
+
+    [[input.points]]
+    x = -56482
+    y = -47504
+
+    [[input.points]]
+    x = -37974
+    y = -60818
+
+    [[input.points]]
+    x = -16980
+    y = -70802
+
+    [[input.points]]
+    x = 8618
+    y = -69494
+
+    [[input.points]]
+    x = 31850
+    y = -66470
+
+    [[input.points]]
+    x = 46110
+    y = -50370
+
+    [[input.points]]
+    x = 61820
+    y = -35343
+
+    [[input.points]]
+    x = 73532
+    y = -9694
+
+    [[input.points]]
+    x = 97353
+    y = 2056
+
+    [[input.points]]
+    x = 87546
+    y = 33526
+
+    [[input.points]]
+    x = 78206
+    y = 61299
+
+    [[input.points]]
+    x = 57385
+    y = 83067
+
+    [[input.points]]
+    x = 29274
+    y = 96722
+
+    [[input.points]]
+    x = 4586
+    y = 93277
+
+    [[input.points]]
+    x = -23409
+    y = 92641
+
+    [[input.points]]
+    x = -53420
+    y = 79062
+
+    [[input.points]]
+    x = -80051
+    y = 56466
+
+    [[input.points]]
+    x = -95392
+    y = 30332
+
+    [[input.points]]
+    x = -99155
+    y = 3096
+
+    [[input.points]]
+    x = -95978
+    y = -26314
+
+    [[input.points]]
+    x = -76270
+    y = -59927
+
+    [[input.points]]
+    x = -53912
+    y = -81309
+
+    [[input.points]]
+    x = -26305
+    y = -94138
+
+    [[input.points]]
+    x = 3
+    y = -94455
+
+    [[input.points]]
+    x = 24811
+    y = -95946
+
+    [[input.points]]
+    x = 57099
+    y = -81231
+
+    [[input.points]]
+    x = 76674
+    y = -59940
+
+    [[input.points]]
+    x = 87812
+    y = -31649

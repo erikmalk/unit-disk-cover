@@ -1,12 +1,28 @@
 # Covering points with disjoint unit disks
 
-[![DOI: 10.5281/zenodo.25463194](https://zenodo.org/badge/DOI/10.5281/zenodo.25463194.svg)](https://doi.org/10.5281/zenodo.25463194)
+[![Zenodo, all versions](https://zenodo.org/badge/DOI/10.5281/zenodo.25463193.svg)](https://doi.org/10.5281/zenodo.25463193) · [v1.0.0 archive](https://doi.org/10.5281/zenodo.25463194) · [Release notes](CHANGELOG.md)
 
 Can any number of pairwise disjoint open unit disks cover these [38 points](constructions/38/points.txt)? Our integer verifier excludes every placement, including those with arbitrary real centers. It also excludes coverage when rims count and each point may move independently by up to 0.0002.
 
 **Status: computational result awaiting independent review.** If confirmed, the smallest non-coverable set has at most 38 points. Equivalently, if σ is the largest number of points for which coverage is always possible, then σ ≤ 37. We do not establish the minimum.
 
-Our programs and [Bundo and Nakai’s published verifier](https://doi.org/10.5281/zenodo.24749021) agree on all five configurations (38 through 42 points): none can be covered by pairwise disjoint open unit disks. We ran their unmodified software ourselves. This was not a review by Bundo and Nakai or other researchers. Only our own checks address rims and point motion. [Reports and reproduction instructions](PROVENANCE.md#cross-check-with-the-published-verifier).
+## Different ways to obstruct a cover
+
+Version 1.1.0 adds **18 examples** to the five row-based formations published in v1.0.0. All 23 are shown at the same scale.
+
+![23 point sets grouped by rows, circles, aspect ratio, forced links and joined constructions. Counts decrease from left to right. A unit circle gives the scale.](constructions/gallery.svg)
+
+[Open the full-size gallery](constructions/gallery.svg) · [Exact coordinates, results and geometric explanations](constructions/README.md)
+
+In the circular row, compare the four-point core of 41-F with the three-point core of 41-G. The wheel 40-C has diameter less than 1.99. Every pair of its points fits in one open unit disk, yet no number of disjoint open unit disks covers the whole set.
+
+The third row ranges from the quarter-turn symmetry of 41-H to the elongated 39-E. Even in 39-E, **every pair fits in one disk**. The [contradiction](constructions/README.md#one-pair-two-incompatible-requirements) comes from two subsets that force opposite answers about whether the same two points share a disk.
+
+The panels show related examples, not 23 distinct mathematical mechanisms. The ring search took inspiration from [Aloupis, Hearn, Iwasawa and Uehara (2012), §4.2](https://2012.cccg.ca/papers/paper13.pdf). [Origins and credit](PROVENANCE.md#origins-and-credit).
+
+Run **`python3 verify.py --all --native`** to check all 23 inputs, including 927 explicit single-deletion covers. Use Python 3.9+ and a C++17 compiler with `__int128` (Clang or GCC). No external packages, network access or search logs are needed. To check one alternate, for example, run `python3 verify.py -n 40-C`.
+
+We also ran [Bundo and Nakai’s published verifier](https://doi.org/10.5281/zenodo.24749021) unmodified on **all 23 configurations**. It returned `non_coverable` in every case for fixed points and open disks. We ran the software ourselves. This is not a review or endorsement by the authors. [Reports and reproduction instructions](PROVENANCE.md#cross-check-with-the-published-verifier).
 
 ## Check the main result
 
@@ -25,7 +41,7 @@ EXCLUDED: 21555 partition nodes; 289 full partitions reached; 264839 box nodes; 
 
 Omit `--robust` for the ordinary open-disk question. A timeout, exception or unresolved branch is **not** an exclusion. See [why the test covers continuous positions](verification/README.md).
 
-## Five constructions
+## Row-based formations (A, v1.0.0)
 
 A point must be strictly less than one unit from a center. Center distances must be at least two, so tangency is allowed. In the stronger tests a point on a rim counts as covered; the center separation requirement stays the same.
 
@@ -43,16 +59,16 @@ Each input starts with the count, followed by signed integer pairs. Divide both 
 
 ```sh
 python3 verify.py --witnesses-only  # quick check of inputs and explicit covers, not exclusion
-python3 verify.py --all             # also run every Python exclusion
-python3 verify.py --all --native    # also build and run the two C++ audits
+python3 verify.py --originals       # original five, Python only
+python3 verify.py --all --native    # full collection, including both original C++ audits
 python3 search/replay.py 38         # regenerate the final coordinates from a checkpoint
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open the [local playground](http://127.0.0.1:8000/playground/) after starting the server. Try putting back the omitted point, or switch the 41-point rim example from closed to open. The [playground](playground/) checks the arrangement on screen, not all possible covers.
+Open the [local playground](http://127.0.0.1:8000/playground/) after starting the server. Try putting back the omitted point, or switch the 41-point rim example from closed to open. The [playground](playground/) illustrates the originals and checks the arrangement on screen, not all possible covers.
 
 - [Verification and independent review](verification/README.md): proof argument, witness format, native checks and exporting one-file verifiers.
-- [Search recipes](search/README.md): replay each selected experiment, including the full 38-point population. Requires a C++17 compiler with `__int128`, as do the native audits. Floating-point search is not part of the proof.
+- [Search recipes](search/README.md): replay the original five experiments, including the 38-point population through the selected checkpoint, and reconstruct all 18 additions from numerical checkpoints. Floating-point search is not part of the proof.
 - [Provenance](PROVENANCE.md): where the constructions came from, which results were reproduced, attribution and AI use.
 
 ## The other direction: fourteen points
@@ -72,6 +88,6 @@ Copyright © 2026 Erik Malkemus. Unless otherwise noted:
 - **Software** is under the [MIT License](LICENSE). This includes the search and verification code, the Lean proofs in `fourteen/`, tests, scripts and playground code.
 - **Documentation, illustrations and research data** are under [Creative Commons Attribution 4.0 International](LICENSE-CC-BY-4.0.txt) (CC BY 4.0) to the extent copyright or similar rights apply. This includes the coordinate lists, witnesses and verification results. No rights are claimed over mathematical facts.
 
-Suggested credit for research materials: Erik Malkemus, [*Covering Points with Disjoint Open Unit Disks: A Non-Coverable 38-Point Configuration and a Candidate 14-Point Lower Bound*](https://github.com/erikmalk/unit-disk-cover), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Identify the version used and indicate any changes you made.
+Suggested credit for research materials: Erik Malkemus, [*Covering Points with Disjoint Open Unit Disks: A Non-Coverable 38-Point Configuration and a Candidate 14-Point Lower Bound*](https://github.com/erikmalk/unit-disk-cover), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cite the specific Zenodo version used and indicate any changes. The badge above links to the concept DOI for all versions.
 
 These licenses do not cover manuscripts or videos. Third-party materials retain their own terms.

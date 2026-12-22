@@ -10,28 +10,26 @@ authors:
   - family-names: Malkemus
     given-names: Erik
     email: erik@contextgrip.ai
-version: "1.0.0"
-date-released: "2026-12-20"
+version: "1.1.0"
+date-released: "2026-12-22"
 license: MIT
 repository-code: "https://github.com/erikmalk/unit-disk-cover"
 abstract: |-
-  We report a computational construction of 38 points in the plane for which an integer-arithmetic verification program excludes every covering by pairwise disjoint open unit disks.
+  We present 23 finite planar point sets with 38 to 42 points. For each set an integer-arithmetic program excludes coverage by any number of pairwise disjoint open unit disks, with arbitrary real centers at mutual distances at least two. Explicit covers after every single deletion establish inclusion-minimality for each set, not minimum cardinality.
 
-  We checked all five configurations, with 38, 39, 40, 41 and 42 points, using both our own verification programs and the unmodified verifier published by Bundo and Nakai (https://doi.org/10.5281/zenodo.24749021). Both implementations ruled out coverage in every case. We ran their software ourselves, using the fixed coordinates and open disks.
+  Version 1.1.0 adds 18 constructions, including circular arrangements, a 39-point obstruction of diameter below two, forced links, a forced triangle and joins with shared sites. The concentric-circle search was inspired by Aloupis, Hearn, Iwasawa and Uehara (CCCG 2012, section 4.2). The release includes exact coordinates, verification software, a same-scale gallery, 927 deletion witnesses and numerical checkpoint replays.
 
   For the 38-point configuration, our own verifier excludes coverage even when points on disk boundaries count as covered and each point is independently permitted to move by up to 0.0002 units.
 
-  If confirmed, this construction improves upon the 43-point example reported by Bundo and Nakai (2026), establishing an upper bound of 37 on the largest number of points that can always be covered by pairwise disjoint open unit disks.
+  We also ran the unmodified verifier published by Bundo and Nakai (https://doi.org/10.5281/zenodo.24749021) on all 23 configurations. It agreed with our programs in every case for fixed points and open disks. We include all 23 reports. We ran the software ourselves; this is not a review by the authors.
 
-  We also present a separate candidate computer-assisted proof that every set of at most 14 planar points admits such a covering. The argument builds on recent work on the 12- and 13-point covering problems. The geometric argument is formalized in Lean 4, conditional on two numerical estimates checked by a separate integer-arithmetic program. The connection between these computations and the formal hypotheses remains subject to independent review.
+  Let σ be the largest integer such that every set of σ points in the plane can be covered by pairwise disjoint open unit disks. If confirmed, the 38-point construction improves upon the 43-point example of Bundo and Nakai (2026, https://arxiv.org/abs/2612.13642) and gives σ ≤ 37.
 
-  Let σ denote the largest integer such that every set of σ points in the plane can be covered by pairwise disjoint open unit disks. Together, if confirmed, these results would establish 14 ≤ σ ≤ 37.
-
-  This release includes exact coordinates, verification software, cross-check reports, search procedures, explicit covering witnesses for every single-point deletion, the Lean development, an interactive visualization and instructions for reproducing the computational results.
+  The separate candidate computer-assisted proof that every set of at most 14 points admits a cover is unchanged from v1.0.0. It builds on work on the 12- and 13-point problems. Lean 4 checks the geometric argument conditional on two numerical estimates. A separate integer program checks the estimates; the error analysis connecting its output to the Lean hypotheses awaits independent review. If both results are confirmed, they give 14 ≤ σ ≤ 37.
 
   The constructions, mathematical arguments and software were developed using AI coding agents under the direction of Erik Malkemus. Detailed provenance, attribution and known limitations are included in the archive.
 
-  Neither result has yet been independently reviewed by other researchers. Independent verification is invited.
+  The results await independent review. Independent verification is invited.
 
   Software is released under the MIT License. Documentation, illustrations and research data are released under Creative Commons Attribution 4.0 International (CC BY 4.0).
 
@@ -43,6 +41,7 @@ keywords:
   - Disjoint unit disks
   - Circle packing
   - Computer-assisted proof
+  - Circular configurations
   - Formal verification
   - Lean 4
   - Geometric optimization

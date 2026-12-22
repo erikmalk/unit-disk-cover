@@ -1,0 +1,15 @@
+{
+  "sha256": "647a8b1e2e9464f1552633ce16488235f981b135e41d7023210708a9151be408",
+  "tile": {
+    "status": "excluded",
+    "unit": 6400000,
+    "nodes": 1559034,
+    "peak": 5,
+    "tiles": 272259,
+    "partitions": 1535,
+    "groups": 1796,
+    "unresolved": 0,
+    "stopped": false,
+    "centers": []
+  }
+}

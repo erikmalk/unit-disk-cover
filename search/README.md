@@ -15,7 +15,20 @@ Each command builds in a temporary directory, generates coordinates, then compar
 
 **Search is not verification.** These are selected successful runs, not exhaustive searches. Floating-point arithmetic, library sort order and random sampling can change the trajectory across platforms. A mismatch exits with an error; it does not invalidate the saved coordinates. Use the [verification tools](../verification/) to check exclusion, independently of the search.
 
-## What each command reproduces
+## Reconstruct the 18 additions in v1.1.0
+
+Use the same prerequisites as above. These four commands replay the selected numerical fits from saved checkpoints, then compare the ordered coordinates against the published sets. They do not repeat the full seed searches. Pass a single label to the appropriate script to reconstruct just one example.
+
+```sh
+python3 search/branches/replay.py  # 39-B/C/D, 40-B/C/D, 41-E, 42-C
+python3 search/joins/replay.py     # 41-B/C/D
+python3 search/rings/replay.py     # 41-F/G, 42-B
+python3 search/frontier/replay.py  # 39-E, 40-E/F, 41-H
+```
+
+The [branches](branches/README.md), [joins](joins/README.md), [rings](rings/README.md) and [shape fits](frontier/README.md) describe what precedes each checkpoint. On arm64 macOS with Apple Clang 21 all 18 outputs matched. These are optional floating-point reconstructions, not part of the integer proof; for example, changing fused multiply-add behavior can change a rounded coordinate of 42-B.
+
+## What each original command reproduces
 
 - **42:** `lattice.cpp` removes the origin from a five-row grid. It searches translations and rotations of a triangular lattice, fitting each assignment by enclosing the point-minus-center offsets in a minimum circle. Momentum updates move the points while freezing the flanks at |x| ≥ 0.75. The best recorded lattice gap selects the iterate to round to hundredths. Lattice failure alone says nothing conclusive about unrestricted covers.
 - **41:** `seed41.txt` starts with five rows of lengths 8, 9, 7, 9, 8. Fit with both reflections and six side points fixed in x. Then release the middle two, optimize for a larger margin, and round the best layout to hundredths.

@@ -12,10 +12,14 @@ using Z = int64_t;
 using M = uint64_t;
 struct Point { Z x,y; };
 struct Rect { Z x0,x1,y0,y1; M required; };
-// |axis| <= 5R+e, R = 6400000, e <= 1280. Only the triangle tests
+// |axis| <= 5R+e, R = 6400000, e <= 6400. Only the triangle tests
 // in localPossible need products wider than int64.
 Z R,unit2,scale,inner2,outer2;
 bool rims=true;
+// Optional open-disk checks only. Keep file order and constrain the owner
+// of the first site. Never apply these restrictions in a full exclusion.
+M watch=0, take=0;
+bool leftHalf=false;
 template<class T> bool outside(T value,T bound){return rims ? value>bound : value>=bound;}
 Z sq(Z x){return x*x;}
 Z norm(Z x,Z y){return sq(x)+sq(y);}
@@ -105,6 +109,10 @@ bool tryMid(int k){
     Point v[63];
     for(int i=0;i<k;i++){
         v[i]=mid(boxes[i]);
+        if(watch || leftHalf){
+            for(M m=boxes[i].required;m;m&=m-1)
+                if(distance(v[i],dots[idx(m)])>=unit2)return false;
+        }
         for(int j=0;j<i;j++)if(distance(v[i],v[j])<4*unit2)return false;
     }
     for(int i=0;i<n;i++){
@@ -219,12 +227,16 @@ int main(int argc,char **argv){
         return localPossible(7) ? 0 : 1;
     }
     Z unit=100000;
-    rims=argc==4;
-    if((argc!=3 && !rims) || !decimal(argv[1],limit) || !decimal(argv[2],unit)
+    leftHalf=argc==4 && string(argv[3])=="--left";
+    bool owner=argc==6 && string(argv[3])=="--owner";
+    rims=argc==4 && !leftHalf;
+    if((argc!=3 && !rims && !owner && !leftHalf) || !decimal(argv[1],limit) || !decimal(argv[2],unit)
        || unit!=100000 || !number(n) || n<1 || n>63)return 2;
+    if(owner && (!decimal(argv[4],watch) || !decimal(argv[5],take) || !watch
+                 || (watch&1) || watch>=tag(n) || (take&~watch)))return 2;
     scale=max<Z>(64,(6400000+unit-1)/unit);
     R=unit*scale;unit2=sq(R);
-    Z e=0; if(rims && (!decimal(argv[3],e) || (e!=0 && e!=10 && e!=20)))return 2;
+    Z e=0; if(rims && (!decimal(argv[3],e) || e<0 || e>100))return 2;
     e*=scale;
     inner2=sq(R-e);outer2=sq(R+e);
     for(int i=0;i<n;i++){
@@ -236,10 +248,18 @@ int main(int argc,char **argv){
     // Start near centroid.
     Z x=0,y=0; for(int i=0;i<n;i++){x+=dots[i].x;y+=dots[i].y;}
     Point mean{x/n,y/n};
-    sort(dots,dots+n,[mean](Point a,Point b){return distance(a,mean)<distance(b,mean);});
+    if(!owner && !leftHalf)
+        sort(dots,dots+n,[mean](Point a,Point b){return distance(a,mean)<distance(b,mean);});
     M all=tag(n)-1;
     tile({-5*R-e,5*R+e,-5*R-e,5*R+e,0},all);
     if(!stop)for(auto [mask,a]:envelopes){
+        if(mask&1){
+            if((mask&watch)!=take)continue;
+            if(leftHalf){
+                a.x1=min<Z>(a.x1,0);
+                if(a.x0>a.x1)continue;
+            }
+        }
         if(!localPossible(mask))continue;
         ++groups;
         options[idx(mask)].push_back(a);
